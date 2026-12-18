@@ -1,26 +1,45 @@
-name: Construir instalador de Windows
-# Alternativa sin instalar nada en tu PC: GitHub construye el instalador en un Windows de la nube (gratis).
-# Subir el proyecto a un repositorio de GitHub -> pestaña Actions -> "Construir instalador de Windows" -> Run workflow.
-# Al terminar, el instalador queda en "Artifacts" para descargarlo.
+
+name: Construir Pantalla del Paciente
+
 on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Instalar Inno Setup si no está
+
+      - name: Instalar Inno Setup 6
         shell: cmd
-        run: if not exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" choco install innosetup -y --no-progress
-      - name: Construir
+        run: choco install innosetup -y --no-progress
+
+      - name: Construir version portable
+        shell: cmd
+        run: build_portable.bat
+
+      - name: Construir instalador
         shell: cmd
         run: build_installer.bat
-      - uses: actions/upload-artifact@v4
+
+      - name: Publicar ejecutables
+        uses: actions/upload-artifact@v4
         with:
-          name: instalador
-          path: installer/Output/*.exe
+          name: PantallaDelPaciente-Windows
+          path: |
+            portable/PantallaPaciente-*.zip
+            installer/Output/*.exe
+          if-no-files-found: error
+          retention-days: 14
