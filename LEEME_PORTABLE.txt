@@ -1,0 +1,12 @@
+PANTALLA DEL PACIENTE — VERSIÓN PORTÁTIL
+
+1. Descomprime PantallaPaciente-1.1.0.zip en una carpeta del ordenador.
+2. Ejecuta permitir_firewall.bat una sola vez y acepta la solicitud de administrador. La regla se limita a redes privadas.
+3. Abre PantallaPaciente\PantallaPaciente.exe.
+4. Mantén el PC y el teléfono en la misma red local. Copia en Unity la IP, el puerto y el token que aparecen en la ventana.
+
+Al cerrar la ventana o pulsar «Salir» en el panel, el servidor se apaga.
+No necesitas instalar Python ni ejecutar un instalador en el PC del laboratorio.
+
+El ejecutable no está firmado digitalmente; Windows SmartScreen o el antivirus podrían mostrar una advertencia.
+No expongas el servidor a Internet: está diseñado para una red local de confianza.

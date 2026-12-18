@@ -1,0 +1,26 @@
+name: Construir instalador de Windows
+# Alternativa sin instalar nada en tu PC: GitHub construye el instalador en un Windows de la nube (gratis).
+# Subir el proyecto a un repositorio de GitHub -> pestaña Actions -> "Construir instalador de Windows" -> Run workflow.
+# Al terminar, el instalador queda en "Artifacts" para descargarlo.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Inno Setup si no está
+        shell: cmd
+        run: if not exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" choco install innosetup -y --no-progress
+      - name: Construir
+        shell: cmd
+        run: build_installer.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: installer/Output/*.exe
